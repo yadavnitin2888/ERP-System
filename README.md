@@ -1,83 +1,85 @@
-# ⚡️ ERP App ⚡️ — A Modern Full-Stack Enterprise Resource Planning System 
-Everything you need to build a modern, full-stack ERP system designed to streamline business operations. Features include role-based authorization, comprehensive accounting and budgeting modules, inventory management, asset tracking, and more — all integrated seamlessly for efficient workflow management.
+# CoreERP — Full-Stack Enterprise Resource Planning System
+
+A full-stack ERP web application built with Angular 19, NestJS, Remult, and PostgreSQL. It unifies accounting, general ledger, HR, payroll, attendance, and role-based user management across multiple centers in a responsive PrimeNG and Tailwind CSS interface.
 
 ![ERP App Overview](./public/cover.png)
 
-## 🚀 Tech Stack
-This project combines powerful, modern tools to deliver a robust ERP foundation:
+## Tech Stack
 
-- 🔄 **[Remult](https://remult.dev/)** – Full-stack, type-safe CRUD & real-time capabilities  
-- 🧩 **[Angular](https://angular.dev/)** – Reactive, component-based frontend framework  
-- ⚙️ **[NestJS](https://nestjs.com/)** – Scalable and maintainable backend framework  
-- 💽 **[MySQL](https://www.mysql.com/)** – Reliable relational database  
-- 🎨 **[Tailwind CSS](https://tailwindcss.com/)** – Utility-first styling framework  
-- 🧱 **[PrimeNG](https://primeng.org/)** – Rich UI component library for Angular  
+- **[Angular 19](https://angular.dev/)** — Component-based frontend framework
+- **[NestJS 11](https://nestjs.com/)** — Modular Node.js backend framework
+- **[Remult](https://remult.dev/)** — Full-stack, type-safe CRUD & RPC layer
+- **[PostgreSQL](https://www.postgresql.org/)** — Relational database (via `pg` & Knex)
+- **[PrimeNG](https://primeng.org/) & [Tailwind CSS](https://tailwindcss.com/)** — UI components and utility-first styling
 
-> 💡 This project is modular and built for extensibility — ideal for open-source collaboration or private customization.
+## Features
 
----
+- **Multi-Center Operations**: Configure and manage centers (`CenterMaster`)
+- **Accounting & Budget**: General ledger, general accounts, cash receive/payment, transfers, and account statements
+- **Human Resources**: Employee directory, salary heads, payroll, and attendance tracking
+- **Role-Based Access Control**: Users, roles, and permissions management with `bcryptjs` authentication
+- **API Docs & Admin UI**: Swagger docs (`/api/docs`) and Remult Admin UI (`/api/admin`)
 
-## 📦 Prerequisites
+## Prerequisites
 
-Before getting started, ensure the following are installed:
+- **Node.js v20+** and **npm**
+- **PostgreSQL** server running locally (default port `5432`)
 
-- **Node.js v20+**
-- **npm** (comes with Node.js)
-- **MySQL Server**
+## Getting Started
 
----
+1. **Install dependencies**
 
-## 📥 Installation
-
-1. **Clone the repository**  
    ```bash
-   git clone https://github.com/infolinematrix/erp-app.git
-   cd erp-app
    npm install
-
-
-### 🛠 Configuration & Environment Variables
-
-You'll need to set up some **environment variables** in your `.env` file. 
-You can use [.env.example](./.env.example) as an example.
-
-
-### 🧑‍💻 Running the Dev Environment
-
-To develop locally, you'll need to run both the frontend and backend environments. This requires **two terminal windows**.
-
-1. In **Terminal 1**, run the frontend development server:
-
-   ```bash
-   npm run dev
    ```
 
-   This will start the frontend development environment and automatically open your app in the browser.
+2. **Configure environment variables**
 
-2. In **Terminal 2**, run the backend development server:
+   Copy `.env.example` to `.env` and fill in your PostgreSQL credentials:
 
    ```bash
-   npm run dev-node
+   cp .env.example .env
    ```
 
-   This will start the backend in watch mode, automatically restarting on code changes.
+   Key variables in `.env`:
 
+   ```env
+   POSTGRES_HOST=127.0.0.1
+   POSTGRES_DATABASE=erp_db
+   POSTGRES_USER=postgres
+   POSTGRES_PASSWORD=your_password
+   POSTGRES_PORT=5432
+   ```
 
-### 🚢 Production-Ready
+   Make sure the target database (e.g. `erp_db`) exists in PostgreSQL:
 
-When you're ready to go live, here's how to prepare:
+   ```sql
+   CREATE DATABASE erp_db;
+   ```
 
-#### Build for production:
+3. **Run in development (two terminals)**
+
+   - **Terminal 1 — Backend** (`http://localhost:3002`):
+
+     ```bash
+     npm run dev-node
+     ```
+
+   - **Terminal 2 — Frontend** (`http://localhost:4200`, proxied to `/api`):
+
+     ```bash
+     npm run dev
+     ```
+
+4. **First-time setup**
+
+   Open `http://localhost:4200` in your browser:
+   - Complete the initial center setup at `/setup` (if no active center exists yet).
+   - Create an account at `/sign-up` or sign in at `/sign-in`.
+
+## Production Build
 
 ```bash
 npm run build
-```
-
-#### Run the production server:
-
-```bash
 npm run start
 ```
-
-## 🤝 Collaboration
-We welcome contributions from the community! If you're interested in collaborating on this project, please feel free to fork the repository, open issues, or submit pull requests.
