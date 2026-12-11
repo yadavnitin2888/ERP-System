@@ -1,0 +1,200 @@
+<div class="page-container p-0">
+  <div class="flex gap-4">
+    <div class="w-9/12">
+      <div class="card">
+        <p-panel [toggleable]="true">
+          <ng-template #header>
+            <div class="flex items-center gap-2">
+              <div class="font-bold text-lg">Cash Receive</div>
+            </div>
+          </ng-template>
+          <div class="pb-4 text-xs text-muted-foreground">
+            All Cash revive entry goes form here, please check all information
+            before post any voucher, once entered it can't be remove.
+          </div>
+          <ng-template #footer>
+            <div class="flex justify-between items-center gap-2 mt-6">
+              <div class="flex items-center">
+                <p-checkbox inputId="ingredient1" name="pizza" value="Cheese" />
+                <label for="ingredient1" class="ml-2">
+                  I checked all the informations are correct
+                </label>
+              </div>
+              <div class="flex items-center gap-2">
+                <p-button label="Cancel" styleClass="btn-secondary" />
+                <p-button
+                  label="Save"
+                  styleClass="btn-primary"
+                  [disabled]="!form.valid"
+                  (onClick)="onSubmit()"
+                />
+              </div>
+            </div>
+          </ng-template>
+          <ng-template #icons>
+            <p-button icon="pi pi-cog" severity="secondary" rounded text />
+          </ng-template>
+
+          <ng-container>
+            <form [formGroup]="form">
+              <div class="grid grid-cols-12 gap-4">
+                <div class="col-span-5">
+                  <div class="flex flex-col gap-1">
+                    <label for="name"
+                      >Subsystem <i class="pi pi-arrow-right"></i
+                    ></label>
+                    <p-select
+                      id="ledger"
+                      [options]="ledgers"
+                      formControlName="ledger"
+                      optionLabel="name"
+                      [filter]="true"
+                      filterBy="name"
+                      placeholder="Select"
+                      class="input"
+                      (onChange)="onChange_Subsytem()"
+                    />
+                  </div>
+                </div>
+                <div class="col-span-5">
+                  <div class="flex flex-col gap-1">
+                    <label for="name"
+                      >Account <i class="pi pi-arrow-right"></i
+                    ></label>
+                    <p-select
+                      id="account"
+                      [options]="accounts"
+                      formControlName="account"
+                      
+                      optionLabel="name"
+                      [filter]="true"
+                      filterBy="name"
+                      placeholder="Select"
+                      class="input"
+                      (onChange)="onChange_Account()"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-span-2">
+                  <div class="col-span-2">
+                    <div class="flex flex-col gap-1">
+                      <label for="name">Clear Balance</label>
+                      <input
+                        pInputText
+                        id="clear_balance"
+                        formControlName="clear_balance"
+                        aria-describedby="name-help"
+                        type="text"
+                        class="input"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-span-2" >
+                  <div class="flex flex-col gap-1">
+                    <label for="name">Txn. Mode</label>
+                    <p-select
+                      id="mode"
+                      [options]="txnModeOptions"
+                      formControlName="mode"
+                      optionValue="value"
+                      optionLabel="label"
+                      placeholder="Select"
+                      class="input"
+                      (onChange)="onChange_Mode()"
+                    />
+                  </div>
+                </div>
+                
+                   
+                <div class="col-span-3">
+                  <div class="flex flex-col gap-1" [ngClass]="{'disabled-div': !form.get('bank')?.enabled}">
+                    <label for="name">Select Bank </label>
+                    <p-select
+                    id="bank"
+                    [options]="banks"
+                    formControlName="bank"
+                    optionValue="id"
+                    optionLabel="name"
+                    placeholder="Select"
+                    class="input"
+                  />
+                    
+                  </div>
+                </div>
+                
+                <div class="col-span-5"  >
+                  <div class="flex flex-col gap-1" [ngClass]="{'disabled-div': !form.get('description')?.enabled}">
+                    <label for="name">Other information </label>
+                    <input
+                      pInputText
+                      id="description"
+                      formControlName="description"
+                      aria-describedby="name-help"
+                      type="text"
+                      class="input"
+                    />
+                  </div>
+                </div>
+
+
+                <div class="col-span-2">
+                  <div class="flex flex-col gap-1">
+                    <label for="name">Amount</label>
+                    <input
+                      pInputText
+                      id="amount"
+                      formControlName="amount"
+                      aria-describedby="name-help"
+                      type="text"
+                      pKeyFilter="money"
+                      class="input"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-span-10">
+                  <div class="flex flex-col gap-1">
+                    <label for="name">Narration (if any)</label>
+                    <input
+                      pInputText
+                      id="narration"
+                      formControlName="narration"
+                      aria-describedby="name-help"
+                      
+                      type="text"
+                      class="input"
+                    />
+                  </div>
+                </div>
+              </div>
+            </form>
+          </ng-container>
+        </p-panel>
+      </div>
+
+      <div class="card mt-1">
+        <p-panel [toggleable]="true">
+          <ng-template #header>
+            <div class="flex items-center gap-2">
+              <div class="font-bold">My Transactions</div>
+              <div class="text-xs text-muted-foreground">
+                Last 10 transactions
+              </div>
+            </div>
+          </ng-template>
+
+          <ng-template #icons>
+            <p-button icon="pi pi-cog" severity="secondary" rounded text />
+          </ng-template>
+          <ng-container> asdas </ng-container>
+        </p-panel>
+      </div>
+    </div>
+    <div class="w-3/12">
+      <app-sidebar></app-sidebar>
+    </div>
+  </div>
+</div>

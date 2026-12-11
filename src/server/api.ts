@@ -1,0 +1,66 @@
+import { createKnexDataProvider } from "remult/remult-knex";
+import { remultExpress } from 'remult/remult-express'
+
+import * as dotenv from 'dotenv';
+dotenv.config();
+
+// import { getUserFromRequest } from "./auth.js";
+
+import { Task } from "../shared/Task.entity.js";
+
+// import { getUserFromRequest } from "./auth_old.js";
+import { TransactionMaster } from "../shared/TransactionMaster.entity.js";
+import { AuthController } from "../shared/controllers/AuthController.js";
+import { Permission, RolePermission, Roles, User, UserRole } from "../shared/User.entity.js";
+import { BalancesheetGroup } from "../shared/BalanceseetCode.entity.js";
+import { ClosingBalance } from "../shared/ClosingBalance.entity.js";
+import { Employee } from "../shared/Employee.entity.js";
+import { EmployeePayroll } from "../shared/EmployeePayroll.entity.js";
+import { EmployeeSalaryHead } from "../shared/EmployeeSalaryHead.entity.js";
+import { GeneralAccount } from "../shared/GeneralAccount.entity.js";
+import { GeneralLedger } from "../shared/GeneralLedger.entity.js";
+import { Pickups } from "../shared/Pickup.entity.js";
+import { CenterMaster } from "../shared/CenterMaster.entity.js";
+import { EmployeeAttendance } from "../shared/EmployeeAttendence.entity.js";
+// import { AuthController } from "../shared/controllers/AuthController.js";
+// import { getUserFromRequest } from "./auth.js";
+
+
+
+
+
+  
+export const api = remultExpress({
+  // getUser: getUserFromRequest,
+// getUser: (req) => req.session!['user'],
+  
+  
+  // initApi: async () => {
+  //   await User.createDemoUsers();
+  // },
+
+  
+
+  dataProvider: createKnexDataProvider({
+    client: "pg",
+    connection: process.env["DATABASE_URL"] || {
+      host: process.env["POSTGRES_HOST"] || "127.0.0.1",
+      database: process.env["POSTGRES_DATABASE"] || "erp_db",
+      user: process.env["POSTGRES_USER"] || "postgres",
+      password: process.env["POSTGRES_PASSWORD"],
+      port: process.env["POSTGRES_PORT"] ? Number(process.env["POSTGRES_PORT"]) : 5432,
+    },
+  }),
+  admin: true,
+  
+  entities: [
+    CenterMaster,
+    Task,  User, Roles, Permission, UserRole,RolePermission, Pickups, 
+    GeneralLedger, GeneralAccount, BalancesheetGroup, TransactionMaster, ClosingBalance,
+    Employee, EmployeeSalaryHead, EmployeePayroll, EmployeeAttendance,
+    
+  ],
+  controllers:[AuthController]
+  
+  
+});
